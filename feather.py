@@ -145,11 +145,10 @@ def main():
 def find_minecraft_versions():
     for filename in os.listdir("mappings"):
         if filename.endswith(".tiny"):
-            yield filename.removesuffix(".tiny")
+            yield filename[:-5]
         elif filename.endswith(".tinydiff"):
-            if len(pair := filename.removesuffix(".tinydiff").split("#")) == 2:
+            if len(pair := filename[:-9].split("#")) == 2:
                 yield pair[-1]
-
 
 def parse_minecraft_version(arg, possible_versions):
     if arg in VERSION_SHORTCUTS.keys():
